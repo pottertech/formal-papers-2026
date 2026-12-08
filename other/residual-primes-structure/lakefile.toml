@@ -1,0 +1,37 @@
+name = "residual-primes-structure"
+defaultTargets = ["Papers_residual_primes_structure"]
+platformIndependent = true
+enableArtifactCache = true
+restoreAllArtifacts = true
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+warn.sorry = true
+warningAsError = true
+weak.linter.unusedVariables = false
+weak.linter.style.haveILetI = false
+weak.linter.style.show = false
+weak.linter.style.emptyLine = false
+weak.linter.style.whitespace = false
+weak.linter.style.longLine = 120  # the frozen-source formatting; the upstream Mathlib default is 100
+weak.linter.flexible = true
+weak.linter.mathlibStandardSet = true
+weak.linter.sorryStatement = true
+weak.linter.structurePropField = true
+weak.linter.style.header = false
+weak.linter.style.longFile = 1500
+weak.linter.style.longFileDefValue = 1500
+
+[[require]]
+name = "PaperLib"
+git = "https://github.com/google-deepmind/formal-papers"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Papers_residual_primes_structure"
+roots = []
+globs = ["Papers.ResidualPrimes.+"]
+

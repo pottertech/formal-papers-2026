@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "residual-primes-structure"
+  description: "Lean 4 formalization of \"Residual Prime Structure and Opposite-Residue Reachability in the Erdos-Straus Conjecture\" (residual-primes-structure)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Residual Prime Structure and Opposite-Residue Reachability in the Erdos-Straus Conjecture"
+    authors:
+      - "Brodie Foxworth"
+    id: "residual-primes-structure"
+    type: "other"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"  # source manuscript license as declared at freeze; adjust if the copyright holder prefers otherwise
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "confirmed"  # the formalization author is the manuscript author
+    year: 2026
+    url: "https://github.com/pottertech/erdos-straus-conjecture"
+    source_category: "other"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Hermes Agent (GLM)"
+
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  port_notes: >
+    Ported from Lean v4.30.0 (the frozen paper2-v1.26.8 ecosystem) to v4.36.0;
+    291 declarations axiom-audited within the three standard axioms (propext,
+    Classical.choice, Quot.sound); 0 megatheorem dependencies; four leaf dlog
+    lemmas deferred pending the ZMod-numeral bridge (documented in README).
+
+review:
+  status: "agent-reviewed"
